@@ -10,7 +10,7 @@ The project has been created and maintained by: (https://github.com/mdukasa)
 - **v5.0** (current, `main`) – offline-capable Flask app with an admin panel for slides and prayer times, live updates to the screens, a vertical display at `/v`, and a phone-friendly admin page.
 - **v4.1 and earlier** – the original version, kept unchanged on the [`v4`](../../tree/v4) branch and the `4.1` release.
 
-## Running v5
+## Running v5 onwards
 
 ```bash
 python3 -m venv .venv
