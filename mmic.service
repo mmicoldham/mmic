@@ -1,0 +1,18 @@
+[Unit]
+Description=MMIC v5.0 digital signage Flask app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mmic
+Group=mmic
+WorkingDirectory=/opt/mmic
+ExecStart=/opt/mmic/.venv/bin/python /opt/mmic/main.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

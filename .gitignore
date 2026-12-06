@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Live content managed from the admin panel
+data/config.json
+static/assets/*
+!static/assets/.gitkeep
+
+# Local backups and tooling
+static/backup/
+.snapshots/
+yarn.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.tmp
+
+# Notes kept out of the public repo
+/2026-*.md
+docs/*.md
+!docs/*-deployment.md

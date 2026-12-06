@@ -4,9 +4,16 @@
 <head>
   <link rel="stylesheet" href="static/stylev.css">
   <title>Mosque Clock by Ukasa</title>
-  <link rel="icon6" href="static/icon2.ico" sizes="32x32" />
-  <script src="static/script.js"></script>
-  <link href="https://fonts.googleapis.com/css?family=Philosopher" rel="stylesheet" />
+  <link rel="icon" href="static/icon2.ico" />
+  <style>
+    @font-face {
+      font-family: 'Philosopher';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/static/vendor/fonts/Philosopher-Regular.ttf') format('truetype');
+    }
+  </style>
 </head>
 
 <link rel="manifest" href="static/manifest.json" />
@@ -16,13 +23,17 @@
   <body>
     
     <script src="static/jquery-3.6.1.min.js"></script>
-    <script src="static/jquery.hijri.date.js"></script>
+    <script src="static/jquery.hijri.date.min.js"></script>
      
     <!--START OF CONTENT-->
-    <br>
-    <img class="myclass" src="static/MMIC_Logo_2024_white.svg"
-      style="width:230px;height:auto;" />
+    <br />
+    <br />
+    <br />
 
+    <img class="myclass" src="static/MMIC_Logo_vertical.svg"
+      style="width:500px;height:auto;" />
+
+    <br />
     <br />
     <div id="clockdate">
       <div class="clockdate-wrapper"><b>
@@ -44,69 +55,49 @@
     <br height="10px">
     <div class="slideshow-container">
 
-     <!-- <div class="mySlides fade" style="background-image: url('static/PS.png');background-position: center;width:100%; background-size: auto 100%;"></div> -->
-
-        
-      
-
-      
-      
+    {% for slide in slides %}
+    {% if slide.type == 'image' %}
+    <div class="mySlides fade" style="background-image: url('/static/assets/{{ slide.filename }}');background-position: center;width:100%; background-size: auto 100%;"></div>
+    {% elif slide.type == 'prayer' %}
       <div class="mySlides fade" style="background-image: url('static/background.png');
   background-position: center;  padding-top: 4%;
   overflow-x:auto;">
 
-        <table style="font-size:350%; line-height: 2.0;">        
+        <table style="font-size:350%; line-height: 2.0;">
           <tr>
             <th style="text-align:center;">Salah</th>
-            <th style="text-align: center; border-radius: 80px 0px 0px 80px;">Jama'at</th>
-            <!-- <th style="text-align: center; border-radius: 0px 80px 80px 0px;">Jama’at</th> -->
+            <th style="text-align: center; border-radius: 80px 0px 0px 80px;">Jama’at</th>
           </tr>
           <tr>
             <th style="text-align:center;">Fajr</th>
-            <!-- <td style="text-align:center">{{fajr}}</td> -->
             <th style="text-align:center">{{fajrj}}</th>
           </tr>
           <tr>
-            <th style="text-align:center;" id="jumuah">{{jumuah}}</th>
-            <!-- <td style="text-align:center">{{dhuhr}}</td> -->
+            <th style="text-align:center;">{{jumuah}}</th>
             <th style="text-align:center">{{dhuhrj}}</th>
           </tr>
           <tr>
             <th style="text-align:center;">Asr</th>
-            <!-- <td style="text-align:center">{{asr}}</td> -->
             <th style="text-align:center">{{asrj}}</th>
           </tr>
           <tr>
             <th style="text-align:center;">Maghrib</th>
-            <!-- <td style="text-align:center">{{maghrib}}</td> -->
             <th style="text-align:center">{{maghribj}}</th>
           </tr>
           <tr>
             <th style="text-align:center; border-radius: 0px 0px 80px 80px;">Isha</th>
-            <!-- <td style="text-align:center">{{isha}}</td> -->
             <th style="text-align:center">{{ishaj}}</th>
           </tr>
-          <tr>
-            <p id="fajrb" hidden>{{fajrb}}</p>
-            <p id="fajrc" hidden>{{fajrc}}</p>
-            <p id="mysunc" hidden>{{mysunc}}</p>
-            <p id="dhuhrc" hidden>{{dhuhrc}}</p>
-            <p id="asrc" hidden>{{asrc}}</p>
-            <p id="maghribc" hidden>{{maghribc}}</p>
-            <p id="ishac" hidden>{{ishac}}</p>
-            <p id="isha2c" hidden>{{isha2c}}</p>
-            <p id="fajrt" hidden>{{fajrt}}</p>
-          </tr>
-        </table> 
+          <tr></tr>
+        </table>
         <br>
-        <!-- <div class="myWidgets fade">
-          <b id="cc2" style="font-size:250%;"></b>
-        </div> -->
         <div class="myWidgets fade">
-            <div><b id="ccc" style="font-size:350%;"></b></div>
-            <div><b class="htext2" id="cc" style="font-size:350%;"></b></div>
+            <div><b id="countdown-label" style="font-size:350%;"></b></div>
+            <div><b class="htext2" id="countdown-time" style="font-size:350%;"></b></div>
           </div>
         </div>
+    {% endif %}
+    {% endfor %}
       <!-- <div class="mySlides fade" style="background-image: url('static/background.png');
     background-position: right;
     overflow-x:auto;">
@@ -140,6 +131,26 @@
       </div>
     </div>
     
+    <!-- Prayer data — always rendered so script.js can read timestamps even when
+         the prayer slide is inactive. #jumuah provides the Dhuhr/Jumu'ah label. -->
+    <div hidden>
+      <span id="jumuah">{{jumuah}}</span>
+      <span id="fajrb">{{fajrb}}</span>
+      <span id="fajrc">{{fajrc}}</span>
+      <span id="mysunc">{{mysunc}}</span>
+      <span id="dhuhrb">{{dhuhrb}}</span>
+      <span id="dhuhrc">{{dhuhrc}}</span>
+      <span id="asrb">{{asrb}}</span>
+      <span id="asrc">{{asrc}}</span>
+      <span id="maghribb">{{maghribb}}</span>
+      <span id="maghribc">{{maghribc}}</span>
+      <span id="ishab">{{ishab}}</span>
+      <span id="ishac">{{ishac}}</span>
+      <span id="isha2c">{{isha2c}}</span>
+      <span id="fajrt">{{fajrt}}</span>
+    </div>
+
+    <script>window.SLIDE_INTERVALS = {{ slide_durations_json | safe }};</script>
     <script src="static/script.js"></script>
 
     
@@ -162,6 +173,18 @@
       if (typeof navigator.serviceWorker !== 'undefined') {
         navigator.serviceWorker.register('sw.js')
       }
+    </script>
+
+    <script>
+      // SSE: instant reload when admin saves slide config or prayer times.
+      (function () {
+        var src = new EventSource('/stream');
+        src.onmessage = function (e) {
+          if (e.data === 'reload') {
+            window.location.reload();
+          }
+        };
+      })();
     </script>
   </body>
 </center>

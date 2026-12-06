@@ -4,9 +4,16 @@
 <head>
   <link rel="stylesheet" href="static/style.css">
   <title>Mosque Clock by Ukasa</title>
-  <link rel="icon" href="static/icon.ico" sizes="32x32" />
-  <script src="static/script.js"></script>
-  <link href="https://fonts.googleapis.com/css?family=Philosopher" rel="stylesheet" />
+  <link rel="icon" href="static/icon2.ico" />
+  <style>
+    @font-face {
+      font-family: 'Philosopher';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/static/vendor/fonts/Philosopher-Regular.ttf') format('truetype');
+    }
+  </style>
 </head>
 
 <link rel="manifest" href="static/manifest.json" />
@@ -16,11 +23,11 @@
   <body>
     
     <script src="static/jquery-3.6.1.min.js"></script>
-    <script src="static/jquery.hijri.date.js"></script>
+    <script src="static/jquery.hijri.date.min.js"></script>
      
     <!--START OF CONTENT-->
     <br>
-    <img class="myclass" src="static/MMIC_Logo_2024_white.svg"
+    <img class="myclass" src="static/MMIC_Logo_normal.svg"
       style="width:170px;height:auto;" />
 
     <br />
@@ -29,11 +36,13 @@
         <div id="clock" style="font-size: 450%;align:left;padding-bottom:5px;"></div>
         
         <div class="myTexts fade">
-          <b style="font-size:150%; width:100%; background-image: url('static/social.png'); background-size: auto 103.5%;padding-left: 53.89%; background-position: center;"></b>
+          <b style="font-size:150%; width:100%; background-image: url('static/social.svg'); background-size: auto 103.5%;padding-left: 53.89%; background-position: center;"></b>
         </div>
+
+      
         
         <div class="myTexts fade">
-          <b style="font-size: 150%;"><b class="hijri"></b> • <b id="date"></b><b id="ccb--disabled"></b></b></b>
+          <b style="font-size: 150%;"><b class="hijri"></b> • <b id="date"></b></b></b>
         </div>
         
         
@@ -44,27 +53,19 @@
     <br height="10px">
     <div class="slideshow-container">
 
-    <div class="mySlides fade" style="background-image: url('static/funeral_screen_main.png');background-position: center;width:100%; background-size: auto 100%;"></div>
-    <div class="mySlides fade" style="background-image: url('static/halaqah_banner.png');background-position: center;width:100%; background-size: auto 100%;"></div>
-
-
-
- 
-        
-        
-
-
-      
-      
+    {% for slide in slides %}
+    {% if slide.type == 'image' %}
+    <div class="mySlides fade" style="background-image: url('/static/assets/{{ slide.filename }}');background-position: center;width:100%; background-size: auto 100%;"></div>
+    {% elif slide.type == 'prayer' %}
       <div class="mySlides fade" style="background-image: url('static/background.png');
-  background-position: right;
-  overflow-x:auto;">
+    background-position: right;
+    overflow-x:auto;">
 
         <table style="font-size:200%; border-spacing: 0.2em; padding-bottom: 10px;">
           <tr>
             <th style="text-align:right"></th>
             <th style="text-align:center">Fajr</th>
-            <th style="text-align:center" id="jumuah">{{jumuah}}</th>
+            <th style="text-align:center">{{jumuah}}</th>
             <th style="text-align:center">Asr</th>
             <th style="text-align:center">Maghrib</th>
             <th style="text-align:center">Isha</th>
@@ -86,35 +87,15 @@
             <th style="text-align:center">{{asrj}}</th>
             <th style="text-align:center">{{maghribj}}</th>
             <th style="text-align:center">{{ishaj}}</th>
-
-            <p id="fajrb" hidden>{{fajrb}}</p>
-            <p id="fajrc" hidden>{{fajrc}}</p>
-            <p id="mysunc" hidden>{{mysunc}}</p>
-            
-            <p id="dhuhrb" hidden>{{dhuhrb}}</p>
-            <p id="dhuhrc" hidden>{{dhuhrc}}</p>
-            
-            <p id="asrb" hidden>{{asrb}}</p>
-            <p id="asrc" hidden>{{asrc}}</p>
-            
-            <p id="maghribb" hidden>{{maghribb}}</p>
-            <p id="maghribc" hidden>{{maghribc}}</p>
-            
-            <p id="ishab" hidden>{{ishab}}</p>
-            <p id="ishac" hidden>{{ishac}}</p>
-            <p id="isha2c" hidden>{{isha2c}}</p>
-            
-            <p id="fajrt" hidden>{{fajrt}}</p>
           </tr>
-        </table> 
+        </table>
         <br>
-        <!-- <div class="myWidgets fade">
-          <b id="cc2" style="font-size:250%;"></b>
-        </div> -->
         <div class="myWidgets fade">
-            <div><b class="htext"><b id="ccc"></b><b id="cc"></b></b></div>
+            <div><b class="htext"><b id="countdown-label"></b><b id="countdown-time"></b></b></div>
           </div>
         </div>
+    {% endif %}
+    {% endfor %}
       <!-- <div class="mySlides fade" style="background-image: url('static/background.png');
     background-position: right;
     overflow-x:auto;">
@@ -148,6 +129,38 @@
       </div>
     </div>
     
+    <!-- Prayer data — always rendered so script.js can read timestamps even when
+         the prayer slide is inactive. #jumuah provides the Dhuhr/Jumu'ah label. -->
+    <div hidden>
+      <span id="jumuah">{{jumuah}}</span>
+      <span id="fajrb">{{fajrb}}</span>
+      <span id="fajrc">{{fajrc}}</span>
+      <span id="mysunc">{{mysunc}}</span>
+      <span id="dhuhrb">{{dhuhrb}}</span>
+      <span id="dhuhrc">{{dhuhrc}}</span>
+      <span id="asrb">{{asrb}}</span>
+      <span id="asrc">{{asrc}}</span>
+      <span id="maghribb">{{maghribb}}</span>
+      <span id="maghribc">{{maghribc}}</span>
+      <span id="ishab">{{ishab}}</span>
+      <span id="ishac">{{ishac}}</span>
+      <span id="isha2c">{{isha2c}}</span>
+      <span id="fajrt">{{fajrt}}</span>
+    </div>
+
+    <!-- Blackout overlay — covers full screen during Jama'ah window -->
+    <div id="blackout-overlay">
+      <img src="static/MMIC_Logo_normal.svg" style="width:170px;height:auto;" />
+      <div id="blackout-clock"></div>
+      <div id="blackout-dateline">
+        <b class="hijri"></b> &bull; <b id="blackout-date"></b>
+      </div>
+      <div id="blackout-message"></div>
+    </div>
+
+    <script>window.BLACKOUT_DURATION = {{ blackout_duration }};</script>
+    <script>window.BLACKOUT_ENABLED  = {{ 'true' if blackout_enabled else 'false' }};</script>
+    <script>window.SLIDE_INTERVALS = {{ slide_durations_json | safe }};</script>
     <script src="static/script.js"></script>
 
     
@@ -170,6 +183,18 @@
       if (typeof navigator.serviceWorker !== 'undefined') {
         navigator.serviceWorker.register('sw.js')
       }
+    </script>
+
+    <script>
+      // SSE: instant reload when admin saves slide config or prayer times.
+      (function () {
+        var src = new EventSource('/stream');
+        src.onmessage = function (e) {
+          if (e.data === 'reload') {
+            window.location.reload();
+          }
+        };
+      })();
     </script>
   </body>
 </center>

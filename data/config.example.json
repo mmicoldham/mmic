@@ -1,0 +1,18 @@
+{
+  "blackout_enabled": false,
+  "blackout_duration": 10,
+  "slides": [
+    {
+      "type": "prayer",
+      "duration": 25000,
+      "active": true
+    }
+  ],
+  "vertical_slides": [
+    {
+      "type": "prayer",
+      "duration": 25000,
+      "active": true
+    }
+  ]
+}

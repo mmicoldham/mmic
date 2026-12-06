@@ -25,6 +25,18 @@ body {
   text-align: center;
 }
 
+/* Hide scrollbar for Chrome, Safari and Opera */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
 /* @keyframes gradient {
   0% {
     background-position: 0% 50%;
@@ -37,7 +49,7 @@ body {
   100% {
     background-position: 0% 50%;
   }
-} */
+}*/
 .mySlides {
   width: 100%;
   /* height: 340px; */
@@ -196,4 +208,53 @@ table {
     -webkit-transform: translateX(100%);
     transform: translateX(100%);
   }
+}
+
+/* -----------------------------------------------------------------------
+   Jama'ah Blackout Overlay
+   display:none by default; script.js sets display:flex when active.
+   position:fixed ensures it covers the full viewport above all other content.
+   ----------------------------------------------------------------------- */
+
+#blackout-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-image: radial-gradient(
+    circle farthest-corner at 16.5% 28.1%,
+    #001524 0%,
+    black 90%
+  );
+}
+
+#blackout-clock {
+  font-size: 450%;
+  font-family: "Philosopher";
+  color: white;
+}
+
+#blackout-dateline {
+  font-size: 150%;
+  color: white;
+}
+
+#blackout-dateline b {
+  font-weight: normal; /* strip <b> tag boldness from hijri + gregorian date on overlay */
+}
+
+#blackout-message {
+  color: #001524;
+  background-color: #ffffff;
+  border-radius: 80px;
+  padding: 2px 30px 7px;
+  font-size: 200%;
+  margin-top: 2rem; /* extra breathing room between dateline and message pill */
 }

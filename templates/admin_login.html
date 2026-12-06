@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#161b22" />
+  <title>MMIC Admin — Login</title>
+  <link rel="icon" href="/static/icon2.ico" />
+  <link rel="manifest" href="/static/pwa/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Signage" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <style>
+    /* Same look as the admin panel (borrowed from obs-remote): neutral greys, MMIC navy (#164863, same as the icon) for the one action. */
+    :root{--bg:#0d1117;--panel:#161b22;--key:#21262d;--line:#30363d;--text:#e6edf3;--dim:#8b949e;
+      --accent:#164863;--accent-hi:#1d5c7f;--accent-text:#7ab8dc;--red:#e5372f;--red-dim:#3a1715}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px}
+    .login{width:100%;max-width:380px}
+    .brand-logo{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 28px}
+    h1{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 4px 8px;font-weight:600}
+    .list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+    .ttl{font-size:17px;font-weight:600;margin:0 0 14px}
+    .field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+    .field label{font-size:12px;color:var(--dim)}
+    input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px}
+    input:focus{outline:none;border-color:var(--accent-text);box-shadow:0 0 0 3px rgba(122,184,220,.2)}
+    input::placeholder{color:#6e7681}
+    button{font:inherit;width:100%;padding:13px;font-weight:700;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+    button:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+    button:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+    .err{margin:0 0 14px;padding:10px 12px;border-radius:8px;font-size:14px;border:1px solid var(--red);background:var(--red-dim);color:#ffc9c5}
+    .foot{font-size:12px;color:var(--dim);margin:8px 4px 0}
+  </style>
+</head>
+<body>
+  <main class="login">
+    <img class="brand-logo" src="/static/MMIC_Logo_vertical.svg" alt="Madina Masjid &amp; Islamic Centre" />
+    <h1>Digital Signage</h1>
+    <div class="list">
+      <p class="ttl">Admin panel</p>
+
+      {% if error %}
+      <div class="err" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('admin_login') }}">
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter admin password" autocomplete="current-password" autofocus required />
+        </div>
+        <button type="submit">Sign in</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
