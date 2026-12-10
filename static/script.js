@@ -121,19 +121,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let hour = now.getHours();
     let min = now.getMinutes();
     let sec = now.getSeconds();
-    am_pm = "am";
-
-    if (hour > 12) {
-      hour -= 12;
-      am_pm = "pm";
-    }
-    if (hour == 0) {
-      hour = 12;
-      am_pm = "am";
-    }
-    if (hour == 12) {
-      am_pm = "pm";
-    }
+    am_pm = hour < 12 ? "am" : "pm";
+    hour = hour % 12 || 12;
 
     min = min < 10 ? "0" + min : min;
     sec = sec < 10 ? "0" + sec : sec;
